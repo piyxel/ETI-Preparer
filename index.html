@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>MCpractice</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f8fafc;
+    color:#334155;
+    min-height:100vh;
+    padding:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    width:100%;
+    max-width:950px;
+    background:#ffffff;
+    border-radius:24px;
+    padding:30px;
+    border:1px solid #e2e8f0;
+    box-shadow:
+    0 10px 30px rgba(148,163,184,0.15);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+    font-size:2.3rem;
+    color:#7c3aed;
+}
+
+.sub{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:25px;
+}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:#f1f5f9;
+    padding:12px 18px;
+    border-radius:16px;
+    min-width:130px;
+    text-align:center;
+    font-weight:bold;
+    border:1px solid #dbeafe;
+    color:#475569;
+}
+
+.progress{
+    width:100%;
+    height:14px;
+    background:#e2e8f0;
+    border-radius:20px;
+    overflow:hidden;
+    margin-bottom:25px;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(
+        90deg,
+        #a78bfa,
+        #60a5fa,
+        #67e8f9
+    );
+    transition:0.3s;
+}
+
+.question{
+    font-size:1.35rem;
+    margin-bottom:25px;
+    line-height:1.6;
+    color:#334155;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.option{
+    background:#f8fafc;
+    padding:16px;
+    border-radius:16px;
+    border:1px solid #dbeafe;
+    cursor:pointer;
+    transition:0.22s;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+    animation:fade 0.25s ease;
+    color:#334155;
+}
+
+.option:hover{
+    transform:translateY(-2px) scale(1.01);
+    background:#eef2ff;
+    border-color:#a78bfa;
+}
+
+.correct{
+    background:#dcfce7 !important;
+    border-color:#22c55e !important;
+    color:#166534 !important;
+}
+
+.wrong{
+    background:#fee2e2 !important;
+    border-color:#ef4444 !important;
+    color:#991b1b !important;
+}
+
+.buttons{
+    display:flex;
+    gap:24px;
+    margin-top:25px;
+    flex-wrap:wrap;
+}
+
+button{
+    padding:12px 18px;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:1rem;
+    min-height:50px;
+    transition:0.22s;
+}
+
+button:hover{
+    transform:translateY(-2px) scale(1.02);
+}
+
+.next{
+    background:#EBD6FB;
+    color:#A7AAE1;
+}
+
+.restart{
+    background:#FFF0BE;
+    color:#E5BA41;
+}
+
+.end{
+    background:#FFCDC9;
+    color:#FD7979;
+}
+
+.result{
+    text-align:center;
+    margin-top:30px;
+    font-size:1.3rem;
+    line-height:2;
+    color:#475569;
+}
+
+.category{
+    margin-bottom:18px;
+    color:#7c3aed;
+    font-weight:bold;
+}
+
+.loading{
+    text-align:center;
+    font-size:1.2rem;
+    color:#94a3b8;
+}
+
+.buttons button{
+    width: 200px;
+}
+
+.buttons{
+    justify-content: center;
+}
+
+select{
+    width:100%;
+    padding:14px;
+    border-radius:16px;
+    border:1px solid #dbeafe;
+    background:#f8fafc;
+    color:#475569;
+    margin-bottom:20px;
+    font-size:1rem;
+    outline:none;
+}
+
+select:focus{
+    border-color:#a78bfa;
+}
+
+@keyframes fade{
+
+from{
+    opacity:0;
+    transform:translateY(10px);
+}
+
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+
+}
+
+@media(max-width:700px){
+
+    .question{
+        font-size:1.05rem;
+    }
+
+    h1{
+        font-size:1.7rem;
+    }
+
+    .topbar{
+        justify-content:center;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Straight up MCQ'ing my IT</h1>
+
+    <div class="sub">
+        AI • IoT • Blockchain • ITSC • Digital Forensics
+    </div>
+
+    <div class="topbar">
+
+        <div class="card">
+            Question: <span id="qNum">0</span>
+        </div>
+
+        <div class="card">
+            Score: <span id="score">0</span>
+        </div>
+
+        <div class="card">
+            Total: <span id="total">0</span>
+        </div>
+
+        <div class="card">
+            🔥 Streak: <span id="streak">0</span>
+        </div>
+
+    </div>
+
+    <select id="categoryFilter">
+        <option value="all">📚 All Categories</option>
+    </select>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <div class="category" id="category"></div>
+
+    <div class="question" id="question">
+        <div class="loading">Loading Questions...</div>
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <div class="buttons">
+
+        <button class="next" onclick="nextQuestion()">
+            Next
+        </button>
+
+        <button class="restart" onclick="restartQuiz()">
+            Restart
+        </button>
+
+        <button class="end" onclick="finishQuiz()">
+            End Test
+        </button>
+
+    </div>
+
+    <div class="result" id="result"></div>
+
+</div>
+
+<script>
+
+let quizData = [];
+let originalData = [];
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+let streak = 0;
+
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const scoreEl = document.getElementById("score");
+const totalEl = document.getElementById("total");
+const qNumEl = document.getElementById("qNum");
+const resultEl = document.getElementById("result");
+const categoryEl = document.getElementById("category");
+const bar = document.getElementById("bar");
+const streakEl = document.getElementById("streak");
+const filter = document.getElementById("categoryFilter");
+
+
+// SHUFFLE FUNCTION
+
+function shuffleArray(array){
+
+    for(let i = array.length - 1; i > 0; i--){
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [array[i], array[j]] =
+        [array[j], array[i]];
+
+    }
+
+}
+
+
+// FETCH QUESTIONS
+
+async function fetchQuestions(){
+
+    try{
+
+        const response = await fetch("questions.json");
+
+        quizData = await response.json();
+
+        shuffleArray(quizData);
+
+        originalData = [...quizData];
+
+        totalEl.innerText = quizData.length;
+
+        setupCategories();
+
+        loadQuestion();
+
+    }catch(error){
+
+        questionEl.innerHTML = `
+            ❌ Failed to load questions.json
+            <br><br>
+            Make sure:
+            <br>
+            1. questions.json exists
+            <br>
+            2. Same folder as index.html
+            <br>
+            3. Open using Live Server
+        `;
+
+        console.error(error);
+
+    }
+
+}
+
+
+// CATEGORY FILTER
+
+function setupCategories(){
+
+    const categories = [...new Set(originalData.map(q=>q.category))];
+
+    categories.forEach(cat=>{
+
+        filter.innerHTML += `
+            <option value="${cat}">
+                ${cat}
+            </option>
+        `;
+
+    });
+
+}
+
+
+filter.addEventListener("change",(e)=>{
+
+    const value = e.target.value;
+
+    if(value === "all"){
+
+        quizData = [...originalData];
+
+    }else{
+
+        quizData = originalData.filter(
+            q => q.category === value
+        );
+
+    }
+
+    shuffleArray(quizData);
+
+    currentQuestion = 0;
+    score = 0;
+    streak = 0;
+
+    scoreEl.innerText = score;
+    streakEl.innerText = streak;
+
+    totalEl.innerText = quizData.length;
+
+    loadQuestion();
+
+});
+
+
+// LOAD QUESTION
+
+function loadQuestion(){
+
+    answered = false;
+
+    resultEl.innerHTML = "";
+
+    const q = quizData[currentQuestion];
+
+    questionEl.innerText = q.question;
+
+    categoryEl.innerHTML = `📚 Category: ${q.category}`;
+
+    qNumEl.innerText = currentQuestion + 1;
+
+    optionsEl.innerHTML = "";
+
+    const shuffledOptions = q.options
+    .map((option,index)=>({
+        option,
+        originalIndex:index
+    }))
+    .sort(()=>Math.random()-0.5);
+
+    shuffledOptions.forEach((item,index)=>{
+
+        const div = document.createElement("div");
+
+        div.classList.add("option");
+
+        div.innerHTML = `
+            <strong>${String.fromCharCode(65 + index)}.</strong>
+            ${item.option}
+        `;
+
+        div.onclick = ()=>selectOption(div,item.originalIndex);
+
+        optionsEl.appendChild(div);
+
+    });
+
+    updateProgress();
+
+}
+
+
+// SELECT OPTION
+
+function selectOption(element,index){
+
+    if(answered) return;
+
+    answered = true;
+
+    const correctAnswer = quizData[currentQuestion].answer;
+
+    const allOptions = document.querySelectorAll(".option");
+
+    allOptions.forEach((option)=>{
+
+        const displayedOption =
+        option.innerText.substring(3).trim();
+
+        const actualCorrect =
+        quizData[currentQuestion]
+        .options[correctAnswer];
+
+        if(displayedOption === actualCorrect){
+
+            option.classList.add("correct");
+
+        }
+
+    });
+
+    if(index === correctAnswer){
+
+        score++;
+        streak++;
+
+        scoreEl.innerText = score;
+        streakEl.innerText = streak;
+
+    }else{
+
+        element.classList.add("wrong");
+
+        streak = 0;
+
+        streakEl.innerText = streak;
+
+    }
+
+    setTimeout(()=>{
+
+        nextQuestion();
+
+    },1200);
+
+}
+
+
+// NEXT QUESTION
+
+function nextQuestion(){
+
+    if(!answered) return;
+
+    if(currentQuestion < quizData.length - 1){
+
+        currentQuestion++;
+
+        loadQuestion();
+
+    }else{
+
+        finishQuiz();
+
+    }
+
+}
+
+
+// FINISH QUIZ
+
+function finishQuiz(){
+    answeredQuestions = currentQuestion;
+    questionEl.innerHTML = `
+        🎉 Test Completed!
+    `;
+
+    categoryEl.innerHTML = "";
+
+    optionsEl.innerHTML = "";
+
+    let message = "";
+
+    const percent = Math.round(
+        (score / answeredQuestions) * 100
+    );
+
+    if(percent >= 85){
+
+        message =
+        "Blud might be Albert and Einstein";
+
+    }else if(percent >= 60){
+
+        message =
+        "Do better";
+
+    }else{
+
+        message =
+        "Just kill yourself at this point Nigga";
+    }
+
+    resultEl.innerHTML = `
+        You scored
+        <strong>${score}</strong>
+        out of
+        <strong>${answeredQuestions}</strong>
+
+        <br>
+
+        Accuracy:
+        <strong>${percent}%</strong>
+
+        <br>
+
+        ${message}
+    `;
+
+}
+
+
+// RESTART
+
+function restartQuiz(){
+
+    shuffleArray(quizData);
+
+    currentQuestion = 0;
+    score = 0;
+    streak = 0;
+
+    scoreEl.innerText = 0;
+    streakEl.innerText = 0;
+
+    resultEl.innerHTML = "";
+
+    loadQuestion();
+
+}
+
+
+// PROGRESS BAR
+
+function updateProgress(){
+
+    const progress =
+    ((currentQuestion + 1)
+    / quizData.length) * 100;
+
+    bar.style.width = progress + "%";
+
+}
+
+
+// KEYBOARD SHORTCUTS
+
+document.addEventListener("keydown",(e)=>{
+
+    const key = e.key.toLowerCase();
+
+    const mapping = {
+        "a":0,
+        "b":1,
+        "c":2,
+        "d":3
+    };
+
+    if(mapping[key] !== undefined){
+
+        const options =
+        document.querySelectorAll(".option");
+
+        if(options[mapping[key]]){
+
+            options[mapping[key]].click();
+
+        }
+
+    }
+
+    if(key === "enter"){
+
+        if(answered){
+
+            nextQuestion();
+
+        }
+
+    }
+
+});
+
+
+// START
+
+fetchQuestions();
+
+</script>
+
+</body>
+</html>
